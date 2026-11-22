@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Đối chiếu văn bản song ngữ, ghép chú thích và chèn sound tag cho MiniMax.">
+  <meta name="theme-color" content="#f6f8f4">
+  <title>Đối chiếu song ngữ · MiniMax</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./model.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> MiniMax<span class="brand-divider" aria-hidden="true"></span><span class="brand-area">Công cụ văn bản</span></div>
+      <div class="top-actions">
+        <span id="save-status" class="save-status" role="status"></span>
+        <div class="backup-actions" aria-label="Sao lưu dữ liệu" role="group">
+          <button id="import" class="button" type="button">Nhập JSON</button>
+          <button id="export" class="button" type="button">Xuất JSON</button>
+          <input id="json-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="intro">
+      <div class="intro-copy">
+        <h1>Đối chiếu song ngữ</h1>
+        <p>Ghép đoạn gốc với bản dịch và chèn sound tag cho MiniMax.</p>
+      </div>
+      <div class="intro-actions">
+        <button id="start-annotation" type="button" class="button primary" aria-pressed="false" aria-controls="workflow">Tạo chú thích</button>
+        <button id="sample" type="button" class="button sample-button">Dùng văn bản mẫu</button>
+        <button id="full-view" type="button" class="button soft" aria-pressed="false" aria-controls="workspace">Full</button>
+      </div>
+    </div>
+
+    <div id="workspace" class="workspace">
+      <section class="panel projects-panel" aria-labelledby="projects-title">
+        <header class="panel-header"><h2 id="projects-title">Dự án</h2></header>
+        <form id="project-form" class="project-form">
+          <input id="project-name" type="text" aria-label="Tên dự án mới" placeholder="Tên dự án mới" maxlength="80" required>
+          <button type="submit" class="button soft">Tạo</button>
+        </form>
+        <ul id="project-list" class="project-list" aria-label="Danh sách dự án"></ul>
+      </section>
+      <div class="reading-column">
+        <section id="workflow" class="workflow" aria-labelledby="workflow-title" hidden>
+          <div class="workflow-heading">
+            <div><strong id="workflow-title"></strong><p id="workflow-help" role="status"></p></div>
+            <div class="workflow-actions">
+              <button id="cancel-workflow" type="button" class="button">Hủy</button>
+              <button id="submit-annotation" type="button" class="button primary" hidden disabled>Thêm</button>
+            </div>
+          </div>
+          <div id="annotation-draft" class="annotation-draft" hidden>
+            <section>
+              <div class="draft-heading"><h3>Từ/cụm gốc</h3><button id="clear-draft-source" type="button" class="button plain danger" aria-label="Xóa đoạn gốc đã chọn">Xóa</button></div>
+              <p id="draft-source"></p>
+            </section>
+            <section>
+              <div class="draft-heading"><h3>Dịch thành</h3><button id="clear-draft-translation" type="button" class="button plain danger" aria-label="Xóa đoạn dịch đã chọn">Xóa</button></div>
+              <p id="draft-translation"></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="pane" id="source-pane" aria-labelledby="source-title">
+          <header class="pane-header">
+            <h2 id="source-title">Ngôn ngữ gốc</h2>
+            <div class="pane-actions">
+              <button type="button" class="button soft" data-command="paste">Dán</button>
+              <button type="button" class="button plain" data-command="edit" aria-pressed="false">Sửa</button>
+              <button type="button" class="button" data-command="file">Mở .txt</button>
+              <button type="button" class="button erase" data-command="erase" aria-label="Xóa hết văn bản gốc" title="Xóa hết văn bản gốc"><span class="eraser-icon" aria-hidden="true"></span></button>
+              <input type="file" accept=".txt,text/plain" hidden>
+            </div>
+          </header>
+          <div class="pane-body">
+            <div class="empty-reader" tabindex="0" aria-label="Dán văn bản gốc bằng Ctrl+V">
+              <p>Chưa có văn bản gốc.</p>
+              <button type="button" class="button soft" data-command="paste">Dán từ clipboard</button>
+            </div>
+            <div class="reader" tabindex="0" role="region" aria-labelledby="source-title" aria-describedby="keyboard-help" hidden></div>
+            <textarea class="inline-editor" aria-labelledby="source-title" spellcheck="false" hidden></textarea>
+            <span class="reader-caret" aria-hidden="true" hidden></span>
+            <div class="selection-tools" role="group" aria-label="Thao tác tại vùng chọn" hidden></div>
+          </div>
+          <footer class="pane-footer">
+            <div class="pane-actions">
+              <label class="switch"><input type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span>Hiện sound tag</label>
+              <button type="button" id="source-tag" class="button soft" aria-expanded="false" aria-controls="tag-options">Sound tag</button>
+            </div>
+            <div class="pane-actions">
+              <button type="button" class="button plain-view" data-command="plain" aria-pressed="false">Hiện văn bản gốc</button>
+              <button type="button" class="button copy" data-command="copy"><span class="copy-icon" aria-hidden="true"></span>Sao chép</button>
+            </div>
+          </footer>
+        </section>
+
+        <section class="pane" id="translation-pane" aria-labelledby="translation-title">
+          <header class="pane-header">
+            <h2 id="translation-title">Bản dịch</h2>
+            <div class="pane-actions">
+              <button type="button" class="button soft" data-command="paste">Dán</button>
+              <button type="button" class="button plain" data-command="edit" aria-pressed="false">Sửa</button>
+              <button type="button" class="button" data-command="file">Mở .txt</button>
+              <button type="button" class="button erase" data-command="erase" aria-label="Xóa hết bản dịch" title="Xóa hết bản dịch"><span class="eraser-icon" aria-hidden="true"></span></button>
+              <input type="file" accept=".txt,text/plain" hidden>
+            </div>
+          </header>
+          <div class="pane-body">
+            <div class="empty-reader" tabindex="0" aria-label="Dán bản dịch bằng Ctrl+V">
+              <p>Chưa có bản dịch.</p>
+              <button type="button" class="button soft" data-command="paste">Dán từ clipboard</button>
+            </div>
+            <div class="reader" tabindex="0" role="region" aria-labelledby="translation-title" aria-describedby="keyboard-help" hidden></div>
+            <textarea class="inline-editor" aria-labelledby="translation-title" spellcheck="false" hidden></textarea>
+            <span class="reader-caret" aria-hidden="true" hidden></span>
+            <div class="selection-tools" role="group" aria-label="Thao tác tại vùng chọn" hidden></div>
+          </div>
+          <footer class="pane-footer">
+            <label class="switch"><input type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span>Hiện sound tag</label>
+            <div class="pane-actions">
+              <button type="button" class="button plain-view" data-command="plain" aria-pressed="false">Hiện văn bản gốc</button>
+              <button type="button" class="button copy" data-command="copy"><span class="copy-icon" aria-hidden="true"></span>Sao chép</button>
+            </div>
+          </footer>
+        </section>
+        <p id="keyboard-help" class="keyboard-help">Dùng <kbd>Shift</kbd> + phím mũi tên để bôi đen, <kbd>Delete</kbd> hoặc <kbd>Backspace</kbd> để xóa phần đã chọn, và <kbd>Ctrl</kbd> + <kbd>V</kbd> để dán.</p>
+      </div>
+
+      <aside class="sidebar" aria-label="Quản lý chú thích">
+        <section class="panel" aria-labelledby="notes-title">
+          <header class="panel-header"><h2 id="notes-title">Danh sách note</h2><output id="note-count" class="count" aria-label="Số note"></output></header>
+          <div class="note-view-controls">
+            <div class="note-view-modes" role="group" aria-label="Chế độ hiển thị note">
+              <button type="button" class="button" data-note-mode="scroll" aria-pressed="true">Cuộn</button>
+              <button type="button" class="button" data-note-mode="pages" aria-pressed="false">Phân trang</button>
+            </div>
+            <label class="note-size-label">Cỡ thẻ
+              <select id="note-size">
+                <option value="very-small">Rất nhỏ</option>
+                <option value="small">Nhỏ</option>
+                <option value="medium">Vừa</option>
+                <option value="default" selected>Mặc định</option>
+              </select>
+            </label>
+          </div>
+          <nav id="note-pagination" class="note-pagination" aria-label="Trang danh sách note" hidden>
+            <button id="note-prev" type="button" class="button" aria-label="Trang trước">Trước</button>
+            <div id="note-pages" class="note-pages"></div>
+            <button id="note-next" type="button" class="button" aria-label="Trang sau">Sau</button>
+          </nav>
+          <div id="empty-notes" class="empty-notes">
+            <span class="note-icon" aria-hidden="true"></span>
+            <strong>Chưa có note</strong>
+            <p>Cặp gốc và dịch xuất hiện ở đây khi bạn bấm Thêm.</p>
+          </div>
+          <ol id="note-list" class="note-list" aria-labelledby="notes-title"></ol>
+          <details id="unlisted-notes" class="unlisted-notes" hidden>
+            <summary>Chú thích đã bỏ khỏi danh sách</summary>
+            <div id="unlisted-note-list"></div>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="tag-options" class="tag-options" role="group" aria-label="Chọn sound tag" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-header">
+      <h2 id="dialog-title"></h2>
+      <button type="button" id="close-dialog" class="button plain close" aria-label="Đóng">×</button>
+    </header>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <noscript>Cần bật JavaScript để sử dụng công cụ.</noscript>
+</body>
+</html>
