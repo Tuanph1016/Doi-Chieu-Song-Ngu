@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Đối chiếu văn bản song ngữ, ghép chú thích và chèn sound tag cho MiniMax.">
+  <meta name="theme-color" content="#f5f6fc">
+  <title>Đối chiếu song ngữ · MiniMax</title>
+  <link rel="stylesheet" href="./styles.css?v=20261213-2">
+  <script src="./model.js?v=20261213-2" defer></script>
+  <script src="./app.js?v=20261213-2" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3h18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 20l1-14M10 10v7m4-7v7"/></symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-sample" viewBox="0 0 24 24"><path d="M12 6a8 8 0 0 0-9.5-1v14a9.5 9.5 0 0 1 9.5 1 9.5 9.5 0 0 1 9.5-1V5A8 8 0 0 0 12 6Zm0 0v14"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8" stroke-width="2.3"/></symbol>
+      <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 5h12M9 2v3m4 0c-.8 5-4.3 9.5-10 12m2-9c1 2.5 3 5 6.2 6.6M12 21l4.5-12h1L22 21m-8.4-4h6.8"/></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8.5 12h7m-7 4h5"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 15.5 16.5 3a2.1 2.1 0 0 1 3 0L21 4.5a2.1 2.1 0 0 1 0 3L8.5 20 3 21Zm10-10 4.5 4.5"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 13h8m-8 4h5"/></symbol>
+      <symbol id="i-erase" viewBox="0 0 24 24"><path d="M8 20 3 15a2 2 0 0 1 0-3l9-9a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-8 8H8Zm-1-12 9 9m-3 3h8"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10m4.5-8v6" stroke-width="2.2"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4 15h1"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-notes" viewBox="0 0 24 24"><path d="M3.5 6A2.5 2.5 0 0 1 6 3.5h12A2.5 2.5 0 0 1 20.5 6v8l-6.5 6.5H6A2.5 2.5 0 0 1 3.5 18Zm17 8H16a2 2 0 0 0-2 2v4.5M8 8h8m-8 4h4"/></symbol>
+      <symbol id="i-order" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+      <symbol id="i-remove" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+      <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
+      <symbol id="i-paper" viewBox="0 0 108 92">
+        <ellipse cx="52" cy="81" rx="34" ry="4" fill="currentColor" opacity=".09"/>
+        <g transform="rotate(-13 50 48)">
+          <rect x="22" y="14" width="49" height="61" rx="7" fill="currentColor" opacity=".18"/>
+          <rect x="20" y="12" width="49" height="61" rx="7" fill="none" stroke="currentColor" opacity=".25"/>
+        </g>
+        <g transform="rotate(7 54 42)">
+          <path d="M39 8H67L81 22V67Q81 74 74 74H39Q32 74 32 67V15Q32 8 39 8Z" fill="white" stroke="currentColor" stroke-opacity=".48" stroke-width="1.7"/>
+          <path d="M67 9V18Q67 22 71 22H80" fill="currentColor" opacity=".2"/>
+          <path d="M67 9V18Q67 22 71 22H80" fill="none" stroke="currentColor" stroke-opacity=".52" stroke-width="1.6"/>
+          <path d="M43 26H55" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".74"/>
+          <path d="M43 36H69M43 44H69M43 52H60" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".26"/>
+        </g>
+        <path fill="currentColor" d="M16 9q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Zm76 19q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6Z" opacity=".65"/>
+        <circle cx="10" cy="55" r="2.4" fill="currentColor" opacity=".32"/>
+        <rect x="58" y="47" width="36" height="34" rx="10" fill="currentColor" stroke="white" stroke-width="2.6"/>
+      </symbol>
+      <symbol id="i-original-art" viewBox="0 0 108 92">
+        <use href="#i-paper"/>
+        <path d="m69 71 6.5-15h1L83 71m-11-5h8" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-translation-art" viewBox="0 0 108 92">
+        <use href="#i-paper"/>
+        <path d="M68 59h16m-8-4v4m5 0c-1.4 6.5-5 10.5-12.5 13M71 59c1 6.5 5 10.5 12.5 13" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-notebook" viewBox="0 0 146 112">
+        <ellipse cx="72" cy="99" rx="49" ry="5" fill="#edecff"/>
+        <path d="M19 55C20 30 39 13 74 15c38 1 56 20 52 49s-30 32-55 31S16 84 19 55Z" fill="#f5f4ff"/>
+        <g transform="rotate(-8 70 58)">
+          <rect x="36" y="18" width="65" height="77" rx="7" fill="#b3affb"/>
+          <rect x="39" y="15" width="62" height="77" rx="6" fill="white" stroke="#a6a1f7" stroke-width="1.8"/>
+          <path d="M51 15v77" stroke="#dfdefe" stroke-width="1.6"/>
+          <path d="M34 28h10m-10 13h10m-10 13h10m-10 13h10M34 80h10" stroke="#7469df" stroke-width="3" stroke-linecap="round"/>
+          <path d="M61 33h17" stroke="#8f87f4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M61 45h27M61 55h27M61 65h15" stroke="#dbd9fb" stroke-width="3" stroke-linecap="round"/>
+          <path d="M82 15v21l5-4 5 4V15" fill="#ffbc56"/>
+        </g>
+        <g transform="rotate(34 99 67)">
+          <rect x="92" y="32" width="15" height="55" rx="3" fill="#7467e6"/>
+          <path d="M92 44h8v43h-8Z" fill="#a9a1ff"/>
+          <path d="M92 87h15l-7.5 14Z" fill="#ffc47a"/>
+          <path d="M96.5 96h6l-3 6Z" fill="#4c4395"/>
+          <path d="M92 42h15" stroke="#e5e3ff" stroke-width="4"/>
+        </g>
+        <path d="M21 18q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm100 52q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z" fill="#ffbc56"/>
+        <circle cx="19" cy="73" r="3" fill="#c1bdfa"/><circle cx="112" cy="21" r="2.5" fill="#c1bdfa"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand">
+        <svg class="brand-icon" aria-hidden="true" viewBox="0 0 40 40">
+          <defs><linearGradient id="logo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8070ff"/><stop offset="1" stop-color="#4d44d7"/></linearGradient></defs>
+          <rect width="40" height="40" rx="12" fill="url(#logo)"/>
+          <path d="M8.5 17v7m5.7-12v16M20 8.5v23M25.8 12v16m5.7-11v7" stroke="white" stroke-width="3.3" stroke-linecap="round"/>
+        </svg>
+        MiniMax
+        <span class="project-nameplate"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span id="current-project"></span></span>
+      </div>
+      <div class="top-actions">
+        <span id="save-status" class="save-status" role="status"></span>
+        <div class="backup-actions" aria-label="Sao lưu dữ liệu" role="group">
+          <button id="import" class="button plain" type="button" title="Nhập dự án từ tệp JSON"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg>Nhập JSON</button>
+          <button id="export" class="button" type="button" title="Xuất tất cả dự án, kể cả Thùng rác, ra tệp JSON"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg>Xuất JSON</button>
+          <input id="json-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="intro">
+      <h1 class="intro-copy">Đối chiếu song ngữ</h1>
+      <div class="intro-actions">
+        <button id="sample" type="button" class="button plain sample-button" aria-label="Dùng văn bản mẫu"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>Văn bản mẫu</button>
+        <button id="full-view" type="button" class="button" aria-pressed="false" aria-controls="workspace" title="Mở rộng hai bảng văn bản"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Full</span></button>
+        <button id="start-annotation" type="button" class="button primary" aria-pressed="false" aria-controls="workflow"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Tạo chú thích</button>
+      </div>
+    </div>
+
+    <div id="workspace" class="workspace">
+      <details class="panel projects-panel" open>
+        <summary class="panel-header">
+          <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><h2 id="projects-title">Dự án</h2>
+          <span id="project-summary"></span><svg class="icon disclosure" aria-hidden="true"><use href="#i-down"/></svg>
+        </summary>
+        <p id="no-projects" hidden>Chưa có dự án. Tạo dự án mới hoặc khôi phục từ Thùng rác.</p>
+        <form id="project-form" class="project-form">
+          <input id="project-name" type="text" aria-label="Tên dự án mới" placeholder="Tên dự án mới" maxlength="80" required>
+          <button type="submit" class="button soft"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Tạo</button>
+        </form>
+        <ul id="project-list" class="project-list" aria-label="Danh sách dự án"></ul>
+        <details id="trash" class="trash">
+          <summary id="trash-toggle">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Thùng rác
+            <span id="trash-count" class="count">0</span>
+            <svg class="icon disclosure" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <p id="trash-empty">Thùng rác trống.</p>
+          <ul id="trash-list" aria-label="Dự án đã xóa"></ul>
+          <button type="button" class="button plain danger" id="empty-trash" hidden>Dọn sạch thùng rác</button>
+        </details>
+      </details>
+      <div class="reading-column">
+        <section id="workflow" class="workflow" aria-labelledby="workflow-title" hidden>
+          <div class="workflow-heading">
+            <div><strong id="workflow-title"></strong><p id="workflow-help" role="status"></p></div>
+            <div class="workflow-actions">
+              <button id="cancel-workflow" type="button" class="button">Hủy</button>
+              <button id="submit-annotation" type="button" class="button primary" hidden disabled>Thêm</button>
+            </div>
+          </div>
+          <div id="annotation-draft" class="annotation-draft" hidden>
+            <section>
+              <div class="draft-heading"><h3>Từ/cụm gốc</h3><button id="clear-draft-source" type="button" class="button plain danger" aria-label="Xóa đoạn gốc đã chọn">Xóa</button></div>
+              <p id="draft-source"></p>
+            </section>
+            <section>
+              <div class="draft-heading"><h3>Dịch thành</h3><button id="clear-draft-translation" type="button" class="button plain danger" aria-label="Xóa đoạn dịch đã chọn">Xóa</button></div>
+              <p id="draft-translation"></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="pane" id="source-pane" aria-labelledby="source-title">
+          <header class="pane-header">
+            <h2 id="source-title"><span class="pane-symbol"><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg></span>Ngôn ngữ gốc</h2>
+            <div class="pane-actions">
+              <button type="button" class="button plain" data-command="paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg>Dán</button>
+              <button type="button" class="button plain" data-command="edit" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg><span>Sửa</span></button>
+              <button type="button" class="button plain" data-command="file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Mở .txt</button>
+              <button type="button" class="button plain erase" data-command="erase" aria-label="Xóa hết văn bản gốc" title="Xóa hết văn bản gốc"><svg class="icon" aria-hidden="true"><use href="#i-erase"/></svg></button>
+              <input type="file" accept=".txt,text/plain" hidden>
+            </div>
+          </header>
+          <div class="pane-body">
+            <div class="empty-reader" tabindex="0" aria-label="Dán văn bản gốc bằng Ctrl+V">
+              <svg class="paper-art" aria-hidden="true"><use href="#i-original-art"/></svg>
+              <div class="empty-prompt">
+                <button type="button" class="button" data-command="paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg>Dán văn bản gốc</button>
+                <p>Hoặc kéo tệp .txt vào đây</p>
+              </div>
+            </div>
+            <div class="reader" tabindex="0" role="region" aria-labelledby="source-title" aria-describedby="keyboard-help" hidden></div>
+            <textarea class="inline-editor" aria-labelledby="source-title" placeholder="Nhập hoặc dán văn bản gốc…" spellcheck="false" hidden></textarea>
+            <span class="reader-caret" aria-hidden="true" hidden></span>
+            <div class="selection-tools" role="group" aria-label="Thao tác tại vùng chọn" hidden></div>
+          </div>
+          <footer class="pane-footer">
+            <div class="pane-actions">
+              <button type="button" id="source-tag" class="button soft" aria-expanded="false" aria-controls="tag-options"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg>Sound tag<svg class="icon disclosure" aria-hidden="true"><use href="#i-down"/></svg></button>
+              <label class="switch"><input type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span>Hiện sound tag</label>
+            </div>
+            <div class="pane-actions">
+              <button type="button" class="button plain plain-view" data-command="plain" aria-pressed="false" title="Xem và sao chép nguyên văn, ẩn chú thích và sound tag"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Hiện văn bản gốc</button>
+              <button type="button" class="button copy" data-command="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Sao chép</button>
+            </div>
+          </footer>
+        </section>
+
+        <section class="pane" id="translation-pane" aria-labelledby="translation-title">
+          <header class="pane-header">
+            <h2 id="translation-title"><span class="pane-symbol"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg></span>Bản dịch</h2>
+            <div class="pane-actions">
+              <button type="button" class="button plain" data-command="paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg>Dán</button>
+              <button type="button" class="button plain" data-command="edit" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg><span>Sửa</span></button>
+              <button type="button" class="button plain" data-command="file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Mở .txt</button>
+              <button type="button" class="button plain erase" data-command="erase" aria-label="Xóa hết bản dịch" title="Xóa hết bản dịch"><svg class="icon" aria-hidden="true"><use href="#i-erase"/></svg></button>
+              <input type="file" accept=".txt,text/plain" hidden>
+            </div>
+          </header>
+          <div class="pane-body">
+            <div class="empty-reader" tabindex="0" aria-label="Dán bản dịch bằng Ctrl+V">
+              <svg class="paper-art" aria-hidden="true"><use href="#i-translation-art"/></svg>
+              <div class="empty-prompt">
+                <button type="button" class="button" data-command="paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg>Dán bản dịch</button>
+                <p>Hoặc kéo tệp .txt vào đây</p>
+              </div>
+            </div>
+            <div class="reader" tabindex="0" role="region" aria-labelledby="translation-title" aria-describedby="keyboard-help" hidden></div>
+            <textarea class="inline-editor" aria-labelledby="translation-title" placeholder="Nhập hoặc dán bản dịch…" spellcheck="false" hidden></textarea>
+            <span class="reader-caret" aria-hidden="true" hidden></span>
+            <div class="selection-tools" role="group" aria-label="Thao tác tại vùng chọn" hidden></div>
+          </div>
+          <footer class="pane-footer">
+            <div class="pane-actions">
+              <label class="switch"><input type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span>Hiện sound tag</label>
+            </div>
+            <div class="pane-actions">
+              <button type="button" class="button plain plain-view" data-command="plain" aria-pressed="false" title="Xem và sao chép nguyên văn, ẩn chú thích và sound tag"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Hiện văn bản gốc</button>
+              <button type="button" class="button copy" data-command="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Sao chép</button>
+            </div>
+          </footer>
+        </section>
+        <div id="keyboard-help" class="keyboard-help">
+          <svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg><span><kbd>Ctrl</kbd> + <kbd>V</kbd> Dán</span>
+          <span><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> Bôi đen</span>
+          <span><kbd>Delete</kbd> hoặc <kbd>Backspace</kbd> Xóa đoạn đã chọn</span>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Quản lý chú thích">
+        <section class="panel" aria-labelledby="notes-title">
+          <header class="panel-header"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg><h2 id="notes-title">Danh sách note</h2><output id="note-count" class="count" aria-label="Số note"></output></header>
+          <div class="note-view-controls">
+            <div class="note-view-modes" role="group" aria-label="Chế độ hiển thị note">
+              <button type="button" class="button" data-note-mode="scroll" aria-pressed="true">Cuộn</button>
+              <button type="button" class="button" data-note-mode="pages" aria-pressed="false">Phân trang</button>
+            </div>
+            <label class="note-size-label">Cỡ thẻ
+              <select id="note-size">
+                <option value="very-small">Rất nhỏ</option>
+                <option value="small">Nhỏ</option>
+                <option value="medium">Vừa</option>
+                <option value="default" selected>Mặc định</option>
+              </select>
+            </label>
+          </div>
+          <nav id="note-pagination" class="note-pagination" aria-label="Trang danh sách note" hidden>
+            <button id="note-prev" type="button" class="button" aria-label="Trang trước">Trước</button>
+            <div id="note-pages" class="note-pages"></div>
+            <button id="note-next" type="button" class="button" aria-label="Trang sau">Sau</button>
+          </nav>
+          <div id="empty-notes" class="empty-notes">
+            <svg class="note-art" aria-hidden="true"><use href="#i-notebook"/></svg>
+            <strong>Chưa có note</strong>
+            <p>Bấm <button id="empty-create" type="button">Tạo chú thích</button> rồi bôi đen hai đoạn tương ứng để ghép cặp.</p>
+          </div>
+          <ol id="note-list" class="note-list" aria-labelledby="notes-title"></ol>
+          <details id="unlisted-notes" class="unlisted-notes" hidden>
+            <summary>Chú thích đã bỏ khỏi danh sách</summary>
+            <div id="unlisted-note-list"></div>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="tag-options" class="tag-options" role="group" aria-label="Chọn sound tag" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-header">
+      <h2 id="dialog-title"></h2>
+      <button type="button" id="close-dialog" class="button plain close" aria-label="Đóng">×</button>
+    </header>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <noscript>Cần bật JavaScript để sử dụng công cụ.</noscript>
+</body>
+</html>
